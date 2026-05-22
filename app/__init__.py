@@ -1,0 +1,1 @@
+"""SnapURL package."""

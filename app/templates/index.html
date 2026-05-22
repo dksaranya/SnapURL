@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnapURL</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="wrap">
+    <header class="hero">
+      <p class="brand">SnapURL</p>
+      <h1>Short links. Clear clicks.</h1>
+      <p class="sub">Turn long URLs into compact shareable codes — tracked, local, and fast.</p>
+    </header>
+
+    <section class="panel">
+      <form method="post" action="/shorten" class="form">
+        <label>
+          Long URL
+          <input type="url" name="url" placeholder="https://example.com/very/long/path" required />
+        </label>
+        <label>
+          Custom code <span class="optional">(optional)</span>
+          <input type="text" name="custom_code" placeholder="docs" minlength="3" maxlength="24" />
+        </label>
+        <button type="submit">Create short link</button>
+      </form>
+
+      {% if error %}
+      <p class="banner error">{{ error }}</p>
+      {% endif %}
+      {% if created %}
+      <p class="banner ok">
+        Created
+        <a href="/{{ created.code }}">/{{ created.code }}</a>
+        → {{ created.url }}
+      </p>
+      {% endif %}
+    </section>
+
+    <section class="panel list">
+      <h2>Recent links</h2>
+      {% if links %}
+      <ul>
+        {% for link in links %}
+        <li>
+          <a class="code" href="/{{ link.code }}">/{{ link.code }}</a>
+          <span class="url" title="{{ link.url }}">{{ link.url }}</span>
+          <span class="meta">{{ link.clicks }} clicks</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No links yet — create your first one above.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
